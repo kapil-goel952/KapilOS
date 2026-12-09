@@ -1,40 +1,27 @@
 # KapilOS Changelog
 
-## [Unreleased]
-### Added
-- Initial KapilOS project structure
-- SDL2-based graphics bootstrap
-- ImGui integration
-- Docking branch support
-- Wallpaper rendering
-- Responsive layout foundation
-- AssetManager foundation
-- LayoutManager foundation
-- UIConstants foundation
-- Desktop, TopBar, Sidebar, Dock, widgets, and applications structure
-- NanoSVG repository cloned and tested successfully
-- Documentation set started in `Docs/`
+## Unreleased
 
-### Changed
-- Moved toward a responsive UI architecture
-- Moved asset path handling into AssetManager
-- Moved screen sizing and responsive calculations into LayoutManager
-- Began replacing hardcoded UI values with layout-driven values
-- Clarified the role of Sidebar as system navigation
-- Clarified the role of Dock as pinned/running applications
-- Clarified the role of TopBar as system status
-- Clarified the role of Desktop as wallpaper/workspace
-- Shifted icon direction toward real SVG-based icons instead of emoji placeholders
+### Documentation
+- Rewrote the root README to describe KapilOS accurately as an experimental Linux desktop-shell prototype.
+- Added a project status document distinguishing implemented source modules from unverified capabilities.
+- Clarified that the console BootManager is a simulation and the ISO script is experimental.
+- Added a staged roadmap and actionable development checklist.
+- Added explicit non-goals and safety notes for the current image-building experiment.
 
-### Notes
-- The project is still under active development.
-- The current priority is to finish KapilOS quickly using mature prebuilt tools wherever they make sense.
-- The long-term goal is a bootable ISO that boots into KapilOS directly.
+### Project status
+- No bootable KapilOS ISO is currently verified or released.
+- No installer or standalone OS installation workflow is available.
+- The native desktop application build and runtime still need a clean, reproducible test record.
 
-## [0.1.0] - Initial Working Desktop Shell
-### Added
-- First runnable KapilOS desktop shell
-- SDL window and renderer
-- ImGui UI pipeline
-- Basic desktop UI modules
-- Basic settings and file explorer applications
+## Earlier development notes
+
+The initial project work introduced:
+- SDL2 window and renderer setup.
+- Dear ImGui integration and docking support.
+- Basic desktop, top bar, sidebar, dock, widgets, and application modules.
+- Early layout, theme, and asset-management foundations.
+- A collection of wallpaper and icon assets.
+- Experimental build and runtime scripts.
+
+Earlier notes describe intended direction and work-in-progress ideas. They should not be read as evidence that the corresponding features are complete or tested.

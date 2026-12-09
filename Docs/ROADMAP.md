@@ -1,157 +1,123 @@
 # KapilOS Roadmap
 
-## 1. Current Priority
-The current priority is to finish KapilOS as quickly as possible using mature prebuilt tools wherever they make sense. The project should become usable first. Custom implementations can be added later only when they provide real value.
+Last reviewed: 2026-12-09
 
-## 2. Immediate Goal
-The immediate goal is to complete the desktop shell so KapilOS feels like a real operating system environment instead of a demo application.
+This roadmap is deliberately staged. The current deliverable is a native desktop-shell prototype, not a complete operating system. Do not begin ISO work until the desktop application is reproducible and the Linux integration direction is chosen.
 
-## 3. Current Focus
-Current active work is on:
-- responsive layout
-- SVG icon support
-- sidebar polish
-- dock polish
-- top bar polish
-- asset pipeline cleanup
-- reusable UI components
-- better desktop identity
+## Guiding decision
 
-## 4. Short-Term Milestones
-### 4.1 SVG Icon System
-KapilOS should stop relying on emoji placeholders and switch to a real SVG-based icon pipeline.
-Current direction:
-SVG file -> NanoSVG -> rasterize -> SDL texture -> AssetManager -> UI
+**Recommended direction:** build KapilOS as a desktop environment/session on top of an existing Linux distribution. Reuse its kernel, drivers, init system, display stack, package manager, and security updates. Concentrate custom work on the desktop shell and the experience.
 
-### 4.2 Sidebar Polish
-The sidebar should work as a system-navigation panel.
-It should support:
-- home / desktop access
-- search
-- files
-- workspace overview
-- notifications
-- quick settings
-- settings
-- profile
+Writing a kernel from scratch is not required to create a distinct Linux-based desktop environment.
 
-### 4.3 Dock Polish
-The dock should become a proper bottom application strip for:
-- pinned apps
-- running apps
-- frequently used apps
+## Phase 0 — Establish a trustworthy baseline
 
-### 4.4 TopBar Polish
-The top bar should become a proper system status bar with:
-- time
-- system indicators
-- quick actions
-- future notifications and search access
+**Goal:** know exactly what currently builds and runs.
 
-### 4.5 Desktop Polish
-Desktop should remain clean, responsive, and wallpaper-driven.
+- [ ] Choose and document one supported development host (Ubuntu release and architecture).
+- [ ] Install and document the exact SDL2, SDL2_image, CMake, and compiler dependencies.
+- [ ] Perform a clean configure and build in a fresh `Build/` directory.
+- [ ] Record compiler, CMake, SDL versions, build command, and result.
+- [ ] Launch the executable from the expected working directory.
+- [ ] Confirm wallpaper and icon assets load.
+- [ ] Test resize, close, repeated launch, and clean shutdown.
+- [ ] Capture a baseline screenshot and add a short test record.
+- [ ] Keep generated CMake output out of source folders and Git.
 
-## 5. Medium-Term Milestones
-### 5.1 App Launcher / Kapil Menu
-A KapilOS launcher/menu should exist as the main entry point for apps and common actions.
+**Exit criteria:** a new checkout can be built and launched using only the documented instructions, with the result recorded.
 
-### 5.2 Notification Center
-A notification system should be added for system and app alerts.
+## Phase 1 — Stabilize the desktop shell
 
-### 5.3 Quick Settings
-Add quick controls such as:
-- network
-- volume
-- brightness
-- user session controls
+**Goal:** turn the current UI into a dependable Linux application.
 
-### 5.4 File Explorer Improvements
-File Explorer should become a more complete desktop file manager.
+- [ ] Fix partial-initialization cleanup in `Graphics::Initialize()` and shutdown paths.
+- [ ] Report SDL and SDL_image errors with useful diagnostics.
+- [ ] Make asset paths independent of the current working directory.
+- [ ] Centralize texture ownership and avoid duplicate resource loads.
+- [ ] Verify UI layout at 1366×768, 1920×1080, and a small window size.
+- [ ] Verify keyboard, mouse, focus, and window-close behaviour.
+- [ ] Define clear application open/close/minimize/focus behaviour.
+- [ ] Make navigation actions work consistently from the sidebar and dock.
+- [ ] Add basic tests for non-UI logic where practical.
 
-### 5.5 Settings Expansion
-Settings should become a real system control panel with multiple sections.
+**Exit criteria:** the shell can run for an extended session without obvious crashes, broken navigation, or missing core assets.
 
-## 6. Architecture Milestones
-### 6.1 Texture Cache
-Asset loading should support caching so repeated loads do not waste memory or time.
+## Phase 2 — Make the applications honest and useful
 
-### 6.2 SVG Loader
-KapilOS should support a real SVG loading path inside the asset system.
+**Goal:** finish a small number of useful apps instead of adding many placeholders.
 
-### 6.3 Icon Manager
-A higher-level icon system should exist so UI code never deals with low-level icon loading directly.
+Suggested order:
+1. Settings: persist a small set of real application preferences.
+2. File Explorer: safe navigation, error handling, and basic file operations.
+3. Terminal: decide whether to embed a real PTY or launch the host terminal; do not fake command execution.
+4. Calculator: implement and test expression handling.
+5. Code Editor: define editing, file I/O, and syntax-highlighting scope.
+6. Browser: choose an embedded engine and integrate it properly, or keep the browser marked as a placeholder.
 
-### 6.4 Animation System
-Hover, transitions, dock effects, and panel animations should be added in a controlled way.
+- [ ] Create a feature checklist for each application.
+- [ ] Mark placeholder controls visibly in the code/docs.
+- [ ] Avoid presenting mock buttons as working system controls.
 
-### 6.5 Reusable UI Components
-KapilOS should continue expanding its reusable UI components:
-- buttons
-- cards
-- panels
-- windows
-- sidebar items
-- dock items
-- menu items
-- search boxes
-- toasts
-- popups
+**Exit criteria:** each app labelled "implemented" has a reproducible manual test.
 
-## 7. Stability Milestones
-### 7.1 Responsive Testing
-KapilOS should be tested on multiple screen sizes:
-- 1366x768
-- 1600x900
-- 1920x1080
-- 2560x1440
-- 4K
+## Phase 3 — Define the Linux desktop-session integration
 
-### 7.2 Layout Consistency
-No hardcoded UI sizes should remain in places where LayoutManager can provide a value.
+**Goal:** launch KapilOS as a normal user session on an existing Linux installation.
 
-### 7.3 Build Stability
-The project should keep building cleanly after each major refactor.
+- [ ] Choose the base distribution and supported release.
+- [ ] Choose the display server strategy (Wayland/X11) based on SDL support and the intended session.
+- [ ] Decide whether KapilOS is a full desktop shell or an application inside another desktop.
+- [ ] Define session startup and exit behaviour.
+- [ ] Define how to return to the display manager if KapilOS crashes.
+- [ ] Define user permissions and system settings boundaries.
+- [ ] Do not use passwordless autologin or password deletion in a distributable image.
+- [ ] Package the app and assets in predictable system paths.
+- [ ] Test install/uninstall on a disposable VM.
 
-## 8. Packaging Milestones
-### 8.1 Session Start Flow
-KapilOS should eventually start automatically after boot and login.
+**Exit criteria:** a user can select a KapilOS session, launch it, exit it, and recover to the login screen safely.
 
-### 8.2 Bootable ISO
-The project should be packaged into a bootable ISO for testing on other systems.
+## Phase 4 — Prototype a live image (not an installer)
 
-### 8.3 External Testing
-KapilOS should be runnable on another machine or VM without manual setup.
+**Goal:** create a test-only live image after Phase 3 is complete.
 
-## 9. Long-Term Milestones
-### 9.1 Linux Session Integration
-KapilOS should become the visible desktop shell/session on top of a Linux base.
+- [ ] Choose one image-building system and one base release.
+- [ ] Write down the package manifest and system configuration.
+- [ ] Add a real live boot stack and validate kernel/initramfs/rootfs integration.
+- [ ] Add the KapilOS session package and assets.
+- [ ] Add a safe user/session model.
+- [ ] Build from a clean environment and preserve logs and checksums.
+- [ ] Boot in QEMU with a documented configuration.
+- [ ] Test shutdown, reboot, networking, display, keyboard, mouse, and storage visibility.
+- [ ] Record known limitations and test results.
 
-### 9.2 Custom Internals Where Needed
-After the product is usable, internal systems can be replaced or improved one by one if that creates real value.
+**Exit criteria:** the image boots in a VM and reaches the KapilOS session repeatedly. This is still not an installer or production release.
 
-### 9.3 Full Desktop Identity
-KapilOS should have its own identity in UI, behaviour, naming, layout, and user flow.
+## Phase 5 — Installer and hardware validation (later)
 
-## 10. Release Philosophy
-KapilOS should be released in layers:
-- first: usable desktop shell
-- then: polished desktop shell
-- then: ISO
-- then: advanced features
-- then: deeper custom systems
+- [ ] Decide whether an installer is necessary; a live environment can be useful without one.
+- [ ] Design partitioning, bootloader installation, and rollback/recovery.
+- [ ] Test installation only in disposable virtual disks first.
+- [ ] Test UEFI and, if required, legacy BIOS.
+- [ ] Test on a small, named set of physical devices.
+- [ ] Review security, updates, licensing, accessibility, and release process.
+- [ ] Publish checksums, release notes, and a clear support statement.
 
-## 11. Order of Work
-The best order is:
-1. finish the desktop shell
-2. finish the icon pipeline
-3. polish sidebar, dock, and topbar
-4. finish core apps
-5. add launcher and system panels
-6. package ISO
-7. improve internal systems later
+**Exit criteria:** installation, first boot, updates, recovery, and hardware limitations are documented and tested.
 
-## 12. What Not To Do
-Do not pause the project to rewrite stable systems unnecessarily.
-Do not build custom low-level libraries before the desktop is usable.
-Do not add architecture that slows down visible progress without strong reason.
-Do not use hardcoded sizes when responsive helpers already exist.
+## Current blockers and risks
+
+- The native build has not been verified in this documentation pass.
+- Asset paths currently assume a particular working directory.
+- Some app modules are incomplete or placeholders.
+- The CEF vendor tree is not linked by the current CMake target.
+- Build output and generated CMake files appear in tracked source paths.
+- The ISO script is experimental and has not been validated end-to-end.
+- The ISO script's live user setup removes a user's password; this must be redesigned before any image is shared.
+
+## What not to do yet
+
+- Do not call the project a complete OS.
+- Do not advertise a bootable ISO.
+- Do not attempt installation on a daily-use machine.
+- Do not start a custom kernel before deciding that a Linux-based session is insufficient.
+- Do not add more UI modules while basic build, launch, input, and cleanup remain unverified.
