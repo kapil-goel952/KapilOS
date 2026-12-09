@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# EXPERIMENTAL ONLY: this script has not been validated end-to-end.
+# An output ISO is not proof of a bootable, installable, or secure system.
+# Do not install or distribute images produced by this script.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -8,7 +11,7 @@ OUTPUT="$ROOT/ISO"
 
 echo
 echo "=================================================="
-echo "              KapilOS ISO BUILDER"
+echo "       KapilOS EXPERIMENTAL IMAGE BUILDER"
 echo "=================================================="
 echo
 echo "Project : $ROOT"
@@ -293,7 +296,7 @@ sudo chown "$USER:$USER" "$FINAL"
 
 echo
 echo "=================================================="
-echo "             KAPILOS ISO READY"
+echo "      EXPERIMENTAL IMAGE FILE CREATED"
 echo "=================================================="
 echo
 echo "ISO:"
@@ -304,7 +307,11 @@ echo
 echo "Type:"
 file "$FINAL"
 echo
-echo "You can test it with:"
+echo "WARNING: This image has NOT been validated to boot or install."
+echo "Do not install or distribute it. Test only in a disposable VM."
+echo "The current live-user setup uses passwordless autologin and needs a security redesign."
+echo
+echo "If you choose to experiment, use a disposable VM:"
 echo
 echo "  qemu-system-x86_64 -cdrom \"$FINAL\" -m 4096"
 echo
