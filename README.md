@@ -24,6 +24,8 @@ The project is still at an exploratory stage. There is no verified bootable Kapi
 </details>
 
 **Please do not use this repository as an installable operating system.** It is not ready for installation on a PC or for replacing an existing operating system.
+<h4> Preview of KapilOS </h4>
+<img width="1295" height="752" alt="image" src="https://github.com/user-attachments/assets/6a9ed69b-26f9-4355-892b-ce592ad1a1b4" />
 
 ## What KapilOS is — and is not
 
